@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/*
+ * Jetons de design HIRA COMPANY — direction artistique « Filon d'or ».
+ * Palette issue de la brochure. Utilisables en classes Tailwind :
+ * bg-ink-950, text-gold-500, font-display…
+ */
+@theme {
+  /* Noirs et gris */
+  --color-ink-950: #050505; /* Noir profond */
+  --color-ink-900: #171717; /* Gris foncé */
+  --color-ink-800: #262626;
+  --color-ink-600: #525252;
+  --color-mist-300: #c9c9c9;
+  --color-mist-100: #f4f4f4; /* Gris clair */
+
+  /* Ors */
+  --color-gold-200: #fde8a6;
+  --color-gold-300: #fbd96a;
+  --color-gold-400: #f7c52b; /* Or lumineux */
+  --color-gold-500: #d9a51a; /* Or principal */
+  --color-gold-600: #a97c0f;
+  --color-gold-700: #7a5908;
+
+  /* Typographies */
+  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Mise en page */
+  --container-site: 80rem;
+  --header-height: 5rem;
+
+  /* Animations */
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-white antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-400 text-ink-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Utilitaires de marque ---------- */
+
+/* Dégradé « or métallique » (fonds de boutons, filets). */
+@utility bg-gold-metal {
+  background-image: linear-gradient(
+    120deg,
+    var(--color-gold-600) 0%,
+    var(--color-gold-500) 28%,
+    var(--color-gold-300) 50%,
+    var(--color-gold-500) 72%,
+    var(--color-gold-600) 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* Texte en dégradé doré (titres clés, sur fond sombre uniquement). */
+@utility text-gold-metal {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-gold-200) 0%,
+    var(--color-gold-400) 45%,
+    var(--color-gold-500) 70%,
+    var(--color-gold-600) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Découpes diagonales inspirées des collages (bas / haut de section). */
+@utility clip-diagonal-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%);
+}
+@utility clip-diagonal-top {
+  clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Grain léger qui unifie les visuels et masque la basse résolution. */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Lien d'évitement : visible uniquement au focus clavier. */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-sm focus:bg-gold-400 focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-950;
+}
+
+/* Menu mobile (<dialog>) : ouverture en fondu + glissement. */
+.mobile-menu {
+  border: 0;
+}
+.mobile-menu[open] {
+  animation: menu-in 0.35s var(--ease-luxe);
+}
+.mobile-menu::backdrop {
+  background: rgb(5 5 5 / 0.8);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+/* Apparition des en-têtes, en CSS pur (visible même avant le JavaScript). */
+.hero-rise {
+  animation: hero-rise 0.9s var(--ease-luxe) both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
