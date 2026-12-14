@@ -1,6 +1,8 @@
 import type { Dictionary } from "../fr";
 
 export const common: Dictionary["common"] = {
+  /** Slogan confirmé par le client (2026-12-14). */
+  slogan: "Your satisfaction, our priority.",
   ctaBanner: "Let’s talk about what you need.",
   skipToContent: "Skip to main content",
   nav: {
@@ -19,6 +21,10 @@ export const common: Dictionary["common"] = {
     label: "Choose language",
     fr: "Français",
     en: "English",
+  },
+  whatsapp: {
+    label: "Chat on WhatsApp",
+    message: "Hello HIRA COMPANY, I would like some information.",
   },
   errorPage: { code: "Error", notFound: "Page not found", generic: "An unexpected error occurred", back: "Back to home" },
   header: {

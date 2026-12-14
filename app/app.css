@@ -139,6 +139,31 @@
   }
 }
 
+/* Bouton WhatsApp flottant : entrée différée puis halo joué trois fois. */
+.wa-enter {
+  animation: wa-enter 0.6s var(--ease-luxe) 0.8s both;
+}
+@keyframes wa-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.85);
+  }
+}
+.wa-pulse {
+  opacity: 0;
+  animation: wa-pulse 2.4s ease-out 1.6s 3;
+}
+@keyframes wa-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
 /* Apparition des en-têtes, en CSS pur (visible même avant le JavaScript). */
 .hero-rise {
   animation: hero-rise 0.9s var(--ease-luxe) both;

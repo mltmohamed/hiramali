@@ -1,4 +1,6 @@
 export const common = {
+  /** Slogan confirmé par le client (2026-12-14). */
+  slogan: "Votre satisfaction, notre priorité.",
   ctaBanner: "Parlons de votre besoin.",
   skipToContent: "Aller au contenu principal",
   nav: {
@@ -17,6 +19,10 @@ export const common = {
     label: "Choisir la langue",
     fr: "Français",
     en: "English",
+  },
+  whatsapp: {
+    label: "Discuter sur WhatsApp",
+    message: "Bonjour HIRA COMPANY, je souhaite avoir des informations.",
   },
   errorPage: { code: "Erreur", notFound: "Page introuvable", generic: "Une erreur est survenue", back: "Retour à l'accueil" },
   header: {

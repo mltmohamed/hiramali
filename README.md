@@ -1,6 +1,6 @@
 # HIRA COMPANY — site vitrine
 
-Site corporate bilingue (FR/EN) de HIRA COMPANY — *At the heart of mining, committed to excellence.*
+Site corporate bilingue (FR/EN) de HIRA COMPANY — *Votre satisfaction, notre priorité.*
 
 ## Stack
 React 19 · React Router 8 (mode framework, pré-rendu statique) · TypeScript · Vite · Tailwind CSS 4 · Lucide · Motion

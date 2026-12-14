@@ -30,7 +30,7 @@ export function ContactForm() {
   const statusClass = status === "success" ? "border-green-400/60 text-green-200" : "border-red-400/60 text-red-200";
 
   return (
-    <form onSubmit={submit} noValidate method="post" action="/api/contact" className="flex flex-col gap-6">
+    <form data-hide-whatsapp onSubmit={submit} noValidate method="post" action="/api/contact" className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <h2 className="font-display text-2xl font-bold">{texts.title}</h2>
         <p className="text-sm text-mist-300">{texts.requiredHint}</p>

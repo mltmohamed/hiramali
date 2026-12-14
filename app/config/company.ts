@@ -5,12 +5,13 @@
  */
 export const COMPANY = {
   name: "HIRA COMPANY",
-  slogan: "AT THE HEART OF MINING, COMMITTED TO EXCELLENCE.",
   email: "nsissoko@infoshiracomali.com",
   phones: [
     { display: "+223 69 69 30 30", href: "tel:+22369693030" },
     { display: "+223 76 05 04 22", href: "tel:+22376050422" },
   ],
+  /** Numéro WhatsApp (+223 76 05 04 22) au format attendu par wa.me. */
+  whatsappUrl: "https://wa.me/22376050422",
   /** Ville uniquement : aucune adresse exacte fournie, donc pas de carte. */
   city: "Bamako",
   country: "Mali",

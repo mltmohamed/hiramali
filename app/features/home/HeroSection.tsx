@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import { COMPANY } from "~/config/company";
 import { getPagePath } from "~/config/pages";
 import { useI18n } from "~/i18n/useI18n";
 import { ResponsiveImage } from "~/shared/media/ResponsiveImage";
@@ -25,8 +24,8 @@ export function HeroSection() {
         <div className="hero-rise flex max-w-3xl flex-col items-start gap-7">
           <h1 className="font-display text-5xl font-bold text-gold-metal sm:text-7xl lg:text-8xl">{texts.title}</h1>
           <GoldRule />
-          <p lang="en" className="font-display text-lg tracking-[0.12em] text-white sm:text-2xl">
-            “{COMPANY.slogan}”
+          <p className="font-display text-lg tracking-[0.12em] text-white sm:text-2xl">
+            “{t.common.slogan}”
           </p>
           <p className="max-w-xl text-lg leading-relaxed text-mist-300">{texts.text}</p>
           <div className="flex flex-col gap-4 sm:flex-row">

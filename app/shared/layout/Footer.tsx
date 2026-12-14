@@ -20,7 +20,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-gold-500/30 bg-ink-950 pt-16 pb-8 text-sm">
+    <footer className="relative overflow-hidden border-t border-gold-500/30 bg-ink-950 pt-16 pb-24 text-sm">
       {/* Emblème en filigrane */}
       <MountainMark className="pointer-events-none absolute -right-16 -bottom-10 w-[28rem] opacity-[0.04]" />
 
@@ -30,8 +30,8 @@ export function Footer() {
             <Link to={getPagePath("home", locale)} aria-label={t.common.header.homeLinkLabel} className="self-start">
               <Logo size="large" />
             </Link>
-            <p lang="en" className="font-display text-xs leading-relaxed tracking-[0.15em] text-gold-300">
-              {COMPANY.slogan}
+            <p className="font-display text-xs leading-relaxed tracking-[0.15em] text-gold-300">
+              {t.common.slogan}
             </p>
             <p className="max-w-xs leading-relaxed text-mist-300">{texts.intro}</p>
           </div>
