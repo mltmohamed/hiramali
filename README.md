@@ -41,7 +41,7 @@ Sans configuration SMTP, l'API refuse de démarrer et le formulaire affiche un m
 Règles de validation communes au site et à l'API : `contract/contact.js`.
 
 ## Déploiement (VPS, Caddy + Docker)
-1. `VITE_SITE_URL=https://votre-domaine npm run build`
+1. `VITE_SITE_URL=https://hiracompanymali.com npm run build`
 2. Copier dans `/opt/hira` : le contenu de `deploy/`, `server/` (sans node_modules), `contract/`, et `build/client` sous le nom `dist`.
 3. `docker compose up -d` (site seul) ; avec SMTP renseigné dans `.env` : `docker compose --profile email up -d --build`.
 4. `deploy/hira.caddy` → `/opt/proxy/sites/`, puis recharger Caddy.

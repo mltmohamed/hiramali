@@ -1,12 +1,16 @@
-hira.baarasoftbymoh.com {
+# Domaine de production : hiracompanymali.com (adresse canonique sans www).
+hiracompanymali.com {
 	encode zstd gzip
 	reverse_proxy hira-web:80
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
-		# Version de validation client : pas d'indexation. À retirer au lancement.
-		X-Robots-Tag "noindex"
 		-Server
 	}
+}
+
+# www et ancienne adresse de validation → domaine canonique (301, chemin conservé).
+www.hiracompanymali.com, hira.baarasoftbymoh.com {
+	redir https://hiracompanymali.com{uri} permanent
 }
