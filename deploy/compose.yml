@@ -25,7 +25,7 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
-      CONTACT_TO: ${CONTACT_TO:-nsissoko@infoshiracomali.com}
+      CONTACT_TO: ${CONTACT_TO:-nsissoko@infoshiracommali.com}
       TRUST_PROXY: "true"
     networks: [web]
 

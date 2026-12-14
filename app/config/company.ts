@@ -5,7 +5,7 @@
  */
 export const COMPANY = {
   name: "HIRA COMPANY",
-  email: "nsissoko@infoshiracomali.com",
+  email: "nsissoko@infoshiracommali.com",
   phones: [
     { display: "+223 69 69 30 30", href: "tel:+22369693030" },
     { display: "+223 76 05 04 22", href: "tel:+22376050422" },

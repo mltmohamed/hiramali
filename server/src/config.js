@@ -20,7 +20,7 @@ export function loadConfig(env = process.env) {
         auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
       },
       from: env.SMTP_FROM || env.SMTP_USER,
-      to: env.CONTACT_TO || "nsissoko@infoshiracomali.com",
+      to: env.CONTACT_TO || "nsissoko@infoshiracommali.com",
     },
   };
 }
