@@ -1,6 +1,7 @@
 export const common = {
   /** Slogan confirmé par le client (2026-12-14). */
   slogan: "Votre satisfaction, notre priorité.",
+  seo: { shareImageAlt: "HIRA COMPANY — Or, produits chimiques et EPI à Bamako, Mali" },
   ctaBanner: "Parlons de votre besoin.",
   skipToContent: "Aller au contenu principal",
   nav: {

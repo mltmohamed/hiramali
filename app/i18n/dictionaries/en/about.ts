@@ -2,7 +2,7 @@ import type { Dictionary } from "../fr";
 
 export const about: Dictionary["pages"]["about"] = {
   meta: {
-    title: "About — HIRA COMPANY",
+    title: "About — HIRA COMPANY, Mining & Industrial Supplier in Mali",
     description:
       "Get to know HIRA COMPANY, a supplier to the mining and industrial sectors committed to reliability, quality, responsiveness and customer satisfaction.",
   },

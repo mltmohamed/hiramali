@@ -13,6 +13,7 @@ npm run dev            # http://localhost:5173 → redirige vers /fr/
 npm run typecheck
 npm run build          # pages HTML statiques dans build/client/
 npm run images         # régénère public/images depuis assets-src/ (AVIF + WebP)
+npm run seo-assets     # régénère image de partage, logo Google et icônes (public/)
 ```
 
 ## Organisation

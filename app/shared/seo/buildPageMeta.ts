@@ -1,18 +1,23 @@
 import type { MetaDescriptor } from "react-router";
 import { COMPANY } from "~/config/company";
 import { getPagePath, type PageKey } from "~/config/pages";
+import { SHARE_IMAGE } from "~/config/seo";
 import { toAbsoluteUrl } from "~/config/site";
 import { getDictionary } from "~/i18n/dictionaries";
 import { DEFAULT_LOCALE, getLocaleFromPathname, LOCALES, OG_LOCALES } from "~/i18n/locales";
 
 /**
  * Métadonnées SEO complètes d'une page : titre, description, canonical,
- * alternatives hreflang FR/EN (+ x-default) et Open Graph / Twitter.
- * Les images de partage et le Schema.org seront ajoutés en phase 5.
+ * alternatives hreflang FR/EN (+ x-default), Open Graph / Twitter et image
+ * de partage. Le JSON-LD (Schema.org) est ajouté par les routes concernées
+ * (voir structuredData.ts).
  */
 export function buildPageMeta(page: PageKey, pathname: string): MetaDescriptor[] {
   const locale = getLocaleFromPathname(pathname);
-  const { title, description } = getDictionary(locale).pages[page].meta;
+  const dictionary = getDictionary(locale);
+  const { title, description } = dictionary.pages[page].meta;
+  const shareImageUrl = toAbsoluteUrl(SHARE_IMAGE.paths[locale]);
+  const shareImageAlt = dictionary.common.seo.shareImageAlt;
   const canonicalUrl = toAbsoluteUrl(getPagePath(page, locale));
 
   const alternates: MetaDescriptor[] = LOCALES.map((alternateLocale) => ({
@@ -43,8 +48,15 @@ export function buildPageMeta(page: PageKey, pathname: string): MetaDescriptor[]
       property: "og:locale:alternate",
       content: OG_LOCALES[other],
     })),
+    { property: "og:image", content: shareImageUrl },
+    { property: "og:image:type", content: SHARE_IMAGE.type },
+    { property: "og:image:width", content: String(SHARE_IMAGE.width) },
+    { property: "og:image:height", content: String(SHARE_IMAGE.height) },
+    { property: "og:image:alt", content: shareImageAlt },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
+    { name: "twitter:image", content: shareImageUrl },
+    { name: "twitter:image:alt", content: shareImageAlt },
   ];
 }

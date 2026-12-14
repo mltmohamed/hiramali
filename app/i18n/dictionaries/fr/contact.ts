@@ -1,6 +1,6 @@
 export const contact = {
   meta: {
-    title: "Contact et demande de devis — HIRA COMPANY",
+    title: "Contact et devis — HIRA COMPANY, Bamako (Mali)",
     description: "Contactez HIRA COMPANY à Bamako par téléphone, par email ou via notre formulaire pour toute demande d'information ou de devis.",
   },
   heading: "Contactez-nous",

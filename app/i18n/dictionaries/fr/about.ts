@@ -1,6 +1,6 @@
 export const about = {
   meta: {
-    title: "À propos — HIRA COMPANY",
+    title: "À propos — HIRA COMPANY, fournisseur minier et industriel au Mali",
     description:
       "Découvrez HIRA COMPANY, fournisseur de produits pour le secteur minier et industriel, engagé pour la fiabilité, la qualité, la réactivité et la satisfaction de ses clients.",
   },

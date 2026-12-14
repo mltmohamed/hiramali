@@ -2,7 +2,7 @@ import type { Dictionary } from "../fr";
 
 export const contact: Dictionary["pages"]["contact"] = {
   meta: {
-    title: "Contact & Quote Request — HIRA COMPANY",
+    title: "Contact & Quote — HIRA COMPANY, Bamako (Mali)",
     description: "Get in touch with HIRA COMPANY in Bamako by phone, by email or through our form for any information or quote request.",
   },
   heading: "Contact us",

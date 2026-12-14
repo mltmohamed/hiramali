@@ -1,6 +1,6 @@
 export const values = {
   meta: {
-    title: "Nos valeurs — HIRA COMPANY",
+    title: "Nos valeurs — HIRA COMPANY, Bamako (Mali)",
     description: "Fiabilité, qualité, réactivité et satisfaction : les valeurs qui guident HIRA COMPANY. Découvrez pourquoi nous choisir.",
   },
   heading: "Nos valeurs",

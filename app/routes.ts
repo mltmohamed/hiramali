@@ -22,5 +22,7 @@ const localizedRoutes = LOCALES.map((locale) =>
 
 export default [
   index("routes/root-redirect.tsx"),
+  route("sitemap.xml", "routes/sitemap.ts"),
+  route("robots.txt", "routes/robots.ts"),
   ...localizedRoutes,
 ] satisfies RouteConfig;

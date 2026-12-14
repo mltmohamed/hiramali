@@ -2,7 +2,7 @@ import type { Dictionary } from "../fr";
 
 export const values: Dictionary["pages"]["values"] = {
   meta: {
-    title: "Our Values — HIRA COMPANY",
+    title: "Our Values — HIRA COMPANY, Bamako (Mali)",
     description: "Reliability, quality, responsiveness and satisfaction: the values that guide HIRA COMPANY. Find out why clients choose us.",
   },
   heading: "Our values",

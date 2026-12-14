@@ -3,6 +3,7 @@ import type { Dictionary } from "../fr";
 export const common: Dictionary["common"] = {
   /** Slogan confirmé par le client (2026-12-14). */
   slogan: "Your satisfaction, our priority.",
+  seo: { shareImageAlt: "HIRA COMPANY — Gold, chemicals and PPE in Bamako, Mali" },
   ctaBanner: "Let’s talk about what you need.",
   skipToContent: "Skip to main content",
   nav: {

@@ -15,13 +15,17 @@ import "@fontsource-variable/manrope/wght.css";
 import "./app.css";
 
 import { getPagePath } from "./config/pages";
+import { ICONS } from "./config/seo";
 import { getDictionary } from "./i18n/dictionaries";
 import { getLocaleFromPathname } from "./i18n/locales";
 import { MotionProvider } from "./shared/motion/MotionProvider";
 import type { Route } from "./+types/root";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "icon", href: ICONS.svg, type: "image/svg+xml" },
+  { rel: "icon", href: ICONS.png96, type: "image/png", sizes: "96x96" },
+  { rel: "apple-touch-icon", href: ICONS.appleTouch },
+  { rel: "manifest", href: ICONS.manifest },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
