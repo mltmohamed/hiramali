@@ -23,7 +23,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
                 aria-current={isCurrent ? "page" : undefined}
                 aria-label={t.common.languageSwitcher[target]}
                 className={`px-2 py-2 uppercase transition-colors ${
-                  isCurrent ? "text-gold-400" : "text-white/60 hover:text-white"
+                  isCurrent ? "text-gold-400" : "text-white/75 hover:text-white"
                 }`}
               >
                 {target}

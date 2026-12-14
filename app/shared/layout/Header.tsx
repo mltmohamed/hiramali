@@ -26,7 +26,7 @@ export function Header() {
           : "border-b border-transparent bg-gradient-to-b from-ink-950/80 to-transparent"
       }`}
     >
-      <Container className="flex h-(--header-height) items-center justify-between gap-6">
+      <Container className="flex h-(--header-height) items-center justify-between gap-3 sm:gap-6">
         <Link to={getPagePath("home", locale)} aria-label={t.common.header.homeLinkLabel} className="shrink-0">
           <Logo />
         </Link>
@@ -40,7 +40,11 @@ export function Header() {
           </ButtonLink>
         </div>
 
-        <MobileMenu />
+        {/* Mobile : sélecteur de langue toujours visible à côté du bouton menu. */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <LanguageSwitcher className="rounded-full border border-gold-500/40 bg-ink-950/60 px-1 backdrop-blur-sm" />
+          <MobileMenu />
+        </div>
       </Container>
     </header>
   );
