@@ -22,8 +22,10 @@ import { MotionProvider } from "./shared/motion/MotionProvider";
 import type { Route } from "./+types/root";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: ICONS.ico, sizes: "48x48" },
   { rel: "icon", href: ICONS.svg, type: "image/svg+xml" },
   { rel: "icon", href: ICONS.png96, type: "image/png", sizes: "96x96" },
+  { rel: "icon", href: ICONS.png192, type: "image/png", sizes: "192x192" },
   { rel: "apple-touch-icon", href: ICONS.appleTouch },
   { rel: "manifest", href: ICONS.manifest },
 ];

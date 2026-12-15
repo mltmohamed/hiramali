@@ -15,8 +15,10 @@ export const SHARE_IMAGE = {
 export const LOGO_IMAGE = { path: "/logo-512.png", width: 512, height: 512 } as const;
 
 export const ICONS = {
+  ico: "/favicon.ico",
   svg: "/favicon.svg",
   png96: "/favicon-96.png",
+  png192: "/icon-192.png",
   appleTouch: "/apple-touch-icon.png",
   manifest: "/site.webmanifest",
 } as const;

@@ -2,11 +2,12 @@
  * Génère les visuels SEO servis depuis public/ :
  *   - og-image-fr.jpg / og-image-en.jpg : aperçu de partage (1200 × 630)
  *   - logo-512.png : logo désigné à Google (données structurées Organization)
- *   - favicon-96.png, apple-touch-icon.png, icon-192.png, icon-512.png
+ *   - favicon.ico (16/32/48), favicon-96.png, apple-touch-icon.png, icon-192.png, icon-512.png
  * Les chemins sont repris dans app/config/seo.ts : les garder alignés.
  *
  * Usage : npm run seo-assets
  */
+import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { centeredText, COLORS, goldGradient, mountainMark } from "./brandSvg.mjs";
 
@@ -86,6 +87,40 @@ async function writeIcons() {
   }
 }
 
+/**
+ * favicon.ico multi-tailles (16, 32, 48) : demandé d'office à la racine par Google
+ * et de nombreux navigateurs/outils. Chaque entrée embarque un PNG (format ICO moderne).
+ */
+async function writeFaviconIco() {
+  const sizes = [16, 32, 48];
+  const pngs = await Promise.all(
+    sizes.map((size) =>
+      sharp(FAVICON_SVG, { density: (72 * size) / 64 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer(),
+    ),
+  );
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0); // réservé
+  header.writeUInt16LE(1, 2); // type : icône
+  header.writeUInt16LE(sizes.length, 4);
+  const entries = [];
+  let offset = 6 + 16 * sizes.length;
+  sizes.forEach((size, index) => {
+    const entry = Buffer.alloc(16);
+    entry.writeUInt8(size, 0); // largeur
+    entry.writeUInt8(size, 1); // hauteur
+    entry.writeUInt16LE(1, 4); // plans
+    entry.writeUInt16LE(32, 6); // bits par pixel
+    entry.writeUInt32LE(pngs[index].length, 8);
+    entry.writeUInt32LE(offset, 12);
+    offset += pngs[index].length;
+    entries.push(entry);
+  });
+  const file = `${OUTPUT_DIR}/favicon.ico`;
+  await writeFile(file, Buffer.concat([header, ...entries, ...pngs]));
+  console.log(`✓ ${file}`);
+}
+
 await writeShareImages();
 await writeLogo();
 await writeIcons();
+await writeFaviconIco();
